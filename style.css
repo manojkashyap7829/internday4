@@ -1,0 +1,101 @@
+/* =============================== */
+/* 1. BASE STYLES (Mobile-First)   */
+/* =============================== */
+
+body {
+    font-family: Arial, sans-serif;
+    margin: 0;
+    line-height: 1.6;
+    background-color: #f4f4f9;
+    color: #333;
+}
+
+header {
+    background: #007bff;
+    color: white;
+    padding: 1rem 0;
+    text-align: center;
+}
+
+header h1 {
+    margin-bottom: 0.5rem;
+}
+
+nav ul {
+    list-style: none;
+    padding: 0;
+    /* ➡ Mobile: Navigation links stacked vertically */
+    display: flex;
+    flex-direction: column; 
+    align-items: center;
+}
+
+nav li a {
+    color: white;
+    text-decoration: none;
+    padding: 0.5rem 1rem;
+    display: block; /* Make links full width for easy tapping */
+}
+
+/* ➡ Mobile Layout: Single column for cards (Default) */
+.container {
+    padding: 1rem;
+    display: flex;
+    flex-direction: column; /* Start with vertical stacking */
+    gap: 1rem;
+}
+
+.card {
+    background: white;
+    padding: 1.5rem;
+    border-radius: 8px;
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+    /* Mobile: All cards take full width */
+    width: 100%; 
+    box-sizing: border-box; 
+}
+
+/* =============================== */
+/* 2. MEDIA QUERIES (Desktop Styles) */
+/* =============================== */
+
+/* Use 'min-width' to apply styles only when the screen is WIDER than 768px (Tablet/Desktop) */
+@media screen and (min-width: 768px) {
+    
+    /* 🔑 Adjust header/navigation for desktop/tablet view */
+    header {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        padding: 1rem 2rem; /* More horizontal padding */
+    }
+
+    header h1 {
+        margin: 0;
+    }
+
+    nav ul {
+        flex-direction: row; /* Horizontal navigation bar */
+        gap: 1.5rem;
+    }
+    
+    /* 🔑 Implement 3-column layout using Flexbox */
+    .container {
+        max-width: 1200px;
+        margin: 0 auto;
+        flex-direction: row; /* Switch to horizontal layout */
+        flex-wrap: nowrap; /* Prevent wrapping on desktop */
+    }
+
+    .card {
+        /* Distribute the available space equally */
+        flex: 1; 
+        /* 1/3 width, with space reserved for the gap */
+        max-width: calc(33.33% - 0.67rem); 
+    }
+    
+    /* Optional: Change font size on larger screens (using rem for relative scaling) */
+    body {
+        font-size: 1.1rem;
+    }
+}
